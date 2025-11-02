@@ -1,0 +1,33 @@
+HISTORY_TEMPLATE = """
+<div class="container">
+    <h1 style="color: #8B4513;">🥚 Egg Sales History</h1>
+    <p><a href="{{ url_for('sales_tracker') }}" class="btn" style="background-color: #007bff; color: white;">← Back to Dashboard</a></p>
+
+    {% if batches %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Dozens</th>
+                    <th>Price/Dozen</th>
+                    <th>Revenue</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for batch in batches %}
+                    <tr>
+                        <td>{{ batch.customer }}</td>
+                        <td>{{ batch.date }}</td>
+                        <td>{{ "{:,.0f}".format(batch.quantity_dozens) }}</td>
+                        <td>${{ "{:,.2f}".format(batch.price_per_dozen) }}</td>
+                        <td><strong>${{ "{:,.2f}".format(batch.revenue) }}</strong></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No sales batches recorded yet. Please add entries via the dashboard.</p>
+    {% endif %}
+</div>
+"""
